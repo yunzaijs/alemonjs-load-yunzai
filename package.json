@@ -65,7 +65,7 @@
     "view": "lvy app.ts --jsxp"
   },
   "type": "module",
-  "version": "1.0.44",
+  "version": "1.0.45",
   "alemonjs": {
     "config": [
       {
@@ -138,5 +138,5 @@
       "root": "dist"
     }
   },
-  "gitHead": "ab9ab05a71d956fcafd60e2a9f1915f617838f6b"
+  "gitHead": "b854a32247bd8695514622e22c0ddd9a4e1f291b"
 }
