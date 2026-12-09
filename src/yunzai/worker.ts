@@ -279,6 +279,14 @@ function injectGlobals(): void {
     }
   });
 
+  function readHostPackageJson() {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'));
+    } catch {
+      return { name: 'trss-yunzai', version: '0.0.0' };
+    }
+  }
+
   const botInstance: any = {
     nickname: 'Yunzai',
     /** Yunzai 插件常用的 Bot.logger 全局日志入口 */
@@ -300,6 +308,10 @@ function injectGlobals(): void {
       sent_pkt_cnt: 0,
       lost_pkt_cnt: 0
     },
+    /** Bot.info / Bot.package / Bot.packageJson 由 Yunzai 根 package.json 提供，供插件识别宿主。 */
+    info: { appid: 0, uin: 1e4 },
+    packageJson: readHostPackageJson(),
+    package: readHostPackageJson(),
     /** icqq 纯编解码工具兼容层；不代表当前平台建立了 icqq 长连接。 */
     /** icqq 模块的静态类、segment、Parser、Converter、core 等兼容字段。 */
     icqq: { ...icqqModule, core: icqqModule.core ?? {} },
