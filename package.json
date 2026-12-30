@@ -13,7 +13,7 @@
     "md5": "^2.3.0",
     "multer": "^2.0.2"
   },
-  "description": "yunzai-bot",
+  "description": "云崽加载器",
   "devDependencies": {
     "@alemonjs/db": "^0.0.21",
     "@alemonjs/onebot": "^2.1.23",
