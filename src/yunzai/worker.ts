@@ -16,6 +16,7 @@ import { pathToFileURL } from 'node:url';
 import { createOneBotRuntime, isOneBotPlatform } from './adapters/onebot-icqq';
 import { installPluginFaultBoundary, protectPluginAcceptHandlers } from './plugin-faults';
 import { installPluginEventCompatibility } from './plugin-events';
+import { extractFirstAtTarget } from './mentions';
 import { decodeCommandError, decodeCommandOutput, installWindowsCommandDecoding, repairWindowsCommandPath } from './command-output';
 import { createCompatValueWrapper } from './compat';
 import { getExecutionContext, getExecutionContextForAction, runWithExecutionContext } from './execution-context';
@@ -1215,27 +1216,6 @@ function detectAtAll(message: any[]): boolean {
 }
 
 /**
- * 提取消息段中第一个非自身、非 all 的 at 目标 QQ
- * 用于在 buildEvent 中预填 e.at，作为 dealMsg 的安全兜底
- */
-function extractFirstAtTarget(message: any[], selfId: number): string | number | undefined {
-  for (const s of message) {
-    if (s.type !== 'at') {
-      continue;
-    }
-    const qq = s.data?.qq ?? s.qq;
-
-    if (qq === null || qq === undefined || qq === 'all' || String(qq) === String(selfId)) {
-      continue;
-    }
-
-    return qq;
-  }
-
-  return undefined;
-}
-
-/**
  * 将跨平台媒体附件（来自 AlemonJS MessageMedia）转为 icqq 消息段
  * 使得来自 Discord/Telegram 等平台的图片也能被 Yunzai 插件感知
  */
@@ -1548,6 +1528,7 @@ function buildEvent(data: IPCEventMessage['data'], msgId: string) {
   const isGroup = !data.isPrivate;
   const userId = preserveId(data.userId, 10001);
   const groupId = isGroup ? preserveId(data.spaceId, 10002) : 0;
+  const selfMentionId = preserveId(data.selfMentionId, selfId);
 
   // 构建消息段：文本 + 跨平台 at 段 + 跨平台媒体附件
   const messageParts: any[] = [];
@@ -1603,7 +1584,7 @@ function buildEvent(data: IPCEventMessage['data'], msgId: string) {
     atall: detectAtAll(messageParts),
 
     // ── at 目标预填（dealMsg 会覆盖，此处作为兜底） ──
-    at: extractFirstAtTarget(messageParts, selfId) ?? undefined,
+    at: extractFirstAtTarget(messageParts, selfId, selfMentionId),
 
     reply,
     getMemberMap: () => (isGroup ? makeGroupProxy(groupId).getMemberMap() : new Map()),

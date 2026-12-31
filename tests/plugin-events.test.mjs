@@ -1,7 +1,33 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import test from 'node:test';
+import { extractFirstAtTarget, extractSelfMentionId } from '../lib/yunzai/mentions.js';
 import { installPluginEventCompatibility } from '../lib/yunzai/plugin-events.js';
+
+test('QQ listener target skips the bot mention ID as well as the application ID', () => {
+  const event = { Platform: 'qq-bot', value: { mentions: [{ id: 'self-X', is_you: true }, { id: '411USER' }] } };
+  const self = extractSelfMentionId(event);
+  const own = { type: 'at', qq: 'self-X' };
+  const user = { type: 'at', qq: '411USER' };
+  const all = { type: 'at', qq: 'all' };
+
+  assert.equal(self, 'self-X');
+  assert.equal(extractFirstAtTarget([own], 123, self), undefined);
+  assert.equal(extractFirstAtTarget([all, own, user], 123, self), '411USER');
+  assert.equal(extractFirstAtTarget([user, own], 123, self), '411USER');
+  assert.equal(extractFirstAtTarget([{ type: 'at', qq: 123 }, own, user], 123, self), '411USER');
+  assert.equal(extractFirstAtTarget([{ type: 'at', qq: 123 }, user], 123), '411USER');
+});
+
+test('a general at-me flag or another bot does not identify the self mention', () => {
+  const event = { Platform: 'qq-bot', IsAtMe: true, value: { mentions: [{ id: 'other', bot: true }] } };
+  const self = extractSelfMentionId(event);
+
+  assert.equal(self, undefined);
+  assert.equal(extractSelfMentionId({ Platform: 'qq-bot', IsAtMe: true }), undefined);
+  assert.equal(extractFirstAtTarget([{ type: 'at', qq: 'other' }], 123, self), 'other');
+  assert.equal(extractSelfMentionId({ Platform: 'other', value: { mentions: [{ id: 'other', is_you: true }] } }), undefined);
+});
 
 function createLoader() {
   return {

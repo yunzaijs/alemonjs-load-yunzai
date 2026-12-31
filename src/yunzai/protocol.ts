@@ -59,6 +59,8 @@ export interface IPCEventMessage {
     // ── @提及信息（跨平台提取，无 rawEvent 时用于构建 at 段） ──
     /** 被@的用户列表 */
     atUsers?: { userId: string; userName?: string }[];
+    /** QQ 明确标记为自身的提及 ID，可能不同于 botId */
+    selfMentionId?: string;
     isAtMe?: boolean;
     /** AlemonJS 交互回执 ID */
     interactionId?: string;
