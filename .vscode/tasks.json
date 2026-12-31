@@ -1,0 +1,88 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dev",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "view",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "view"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "dev-fe",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "dev-fe"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "build",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "build"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "test",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "test"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "format:check",
+      "type": "process",
+      "command": "yarn",
+      "args": [
+        "run",
+        "format:check"
+      ],
+      "windows": {
+        "command": "yarn.cmd"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

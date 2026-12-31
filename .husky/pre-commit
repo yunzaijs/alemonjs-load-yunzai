@@ -1,9 +1,4 @@
 #!/usr/bin/env sh
+set -e
 
-echo "🧹 Cleaning .DS_Store files..."
-find . -name '.DS_Store' -type f -delete
-
-echo "📝 Running lint-staged..."
 npx lint-staged
-
-echo "✅ All checks passed!"

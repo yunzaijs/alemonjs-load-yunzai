@@ -222,6 +222,7 @@ test('forward compatibility preserves nodes and builds a readable fallback', () 
 
 test('native forward request uses correct OneBot action and preserves nodes', async () => {
   const nodes = [{ type: 'node', data: { user_id: 10001, nickname: 'Alice', content: 'hello' } }];
+  const expectedNodes = [{ type: 'node', data: { user_id: 10001, nickname: 'Alice', content: [{ type: 'text', data: { text: 'hello' } }] } }];
   const contents = [{ type: 'forward', data: '【Alice】\nhello', nodes, fallback: [{ type: 'text', data: '【Alice】\nhello' }] }];
   const groupRequest = getNativeForwardRequest(contents, { isPrivate: false, groupId: '20001' });
   const privateRequest = getNativeForwardRequest(contents, { isPrivate: true, userId: '10001' });
@@ -236,11 +237,11 @@ test('native forward request uses correct OneBot action and preserves nodes', as
 
   assert.deepEqual(groupRequest, {
     action: 'send_group_forward_msg',
-    params: { group_id: '20001', messages: nodes }
+    params: { group_id: '20001', messages: expectedNodes }
   });
   assert.deepEqual(privateRequest, {
     action: 'send_private_forward_msg',
-    params: { user_id: '10001', messages: nodes }
+    params: { user_id: '10001', messages: expectedNodes }
   });
   assert.equal(getNativeForwardRequest([...contents, { type: 'text', data: 'extra' }], { isPrivate: false, groupId: 20001 }), null);
 
@@ -260,7 +261,7 @@ test('native forward requests convert Yunzai message nodes to the OneBot node se
     action: 'send_private_forward_msg',
     params: {
       user_id: '20001',
-      messages: [{ type: 'node', data: { user_id: 10001, nickname: 'Alice', content: 'hello', time: 123 } }]
+      messages: [{ type: 'node', data: { user_id: 10001, nickname: 'Alice', content: [{ type: 'text', data: { text: 'hello' } }], time: 123 } }]
     }
   });
 });
@@ -498,7 +499,7 @@ test('quoted forwards use two native actions so neither quote nor forward semant
       action: 'send_group_forward_msg',
       params: {
         group_id: '20001',
-        messages: [{ type: 'node', data: { user_id: '10001', nickname: 'Alice', content: 'hello' } }]
+        messages: [{ type: 'node', data: { user_id: '10001', nickname: 'Alice', content: [{ type: 'text', data: { text: 'hello' } }] } }]
       }
     }
   ]);
