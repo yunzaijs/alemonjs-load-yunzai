@@ -44,6 +44,7 @@ import {
   summarizeNativeOneBotRequest
 } from './forward';
 import { manager } from './manager';
+import { extractSelfMentionId } from './mentions';
 import { OneBotIngressGuard } from './onebot-ingress';
 import { normalizeOneBotMessageId, requireOneBotUserId } from './query-params';
 import type { IPCApiRequest, IPCDone, IPCMedia, IPCReply, ReplyContent } from './protocol';
@@ -1425,6 +1426,7 @@ function dispatchEventToWorker(id: string, e: EventsEnum): void {
       isMaster: e.IsMaster ?? false,
       IsMaster: e.IsMaster ?? false,
       atUsers,
+      selfMentionId: extractSelfMentionId(e),
       isAtMe: extractAtMeFlag(e),
       interactionId: interactionId ? String(interactionId) : undefined,
       interactionData,
