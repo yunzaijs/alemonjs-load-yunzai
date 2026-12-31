@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-load-yunzai",
-  "version": "1.0.47",
+  "version": "1.0.48",
   "description": "云崽加载器",
   "author": "yunzaijs",
   "type": "module",
@@ -79,5 +79,5 @@
     "react": "^19.2.5",
     "yaml": "^2.6.0"
   },
-  "gitHead": "8323316ea19ce5ae17cb97c897dea0e9312f3176"
+  "gitHead": "60b7a61a598faa2763d94532efbeaa20a9f75afa"
 }
