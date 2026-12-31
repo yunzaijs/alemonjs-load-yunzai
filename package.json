@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-load-yunzai",
-  "version": "1.0.48",
+  "version": "1.0.49",
   "description": "云崽加载器",
   "author": "yunzaijs",
   "type": "module",
@@ -18,6 +18,7 @@
     "./package": "./package.json"
   },
   "scripts": {
+    "release": "npx --yes --package=alemonjs@2.1.154 alemonc publish --no-tag",
     "dev": "lvy app.ts --serverPort 17187",
     "start": "npx --yes pm2 startOrRestart pm2.config.cjs",
     "app": "node index.js",
@@ -79,5 +80,5 @@
     "react": "^19.2.5",
     "yaml": "^2.6.0"
   },
-  "gitHead": "60b7a61a598faa2763d94532efbeaa20a9f75afa"
+  "gitHead": "30bef77dcf73bcc394c41a0fb73a9341851ec9c0"
 }
