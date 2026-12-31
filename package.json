@@ -6,14 +6,14 @@
     "classnames": "^2.5.1",
     "extract-zip": "^2.0.1",
     "isomorphic-git": "^1.37.4",
-    "jsxp": "^1.4.0",
+    "jsxp": "^1.5.1",
     "koa-bodyparser": "^4.4.1",
     "koa-router": "^14.0.0",
     "markdown-to-jsx": "^9.7.13",
     "md5": "^2.3.0",
     "multer": "^2.0.2"
   },
-  "description": "yunzai-bot",
+  "description": "云崽加载器",
   "exports": {
     ".": "./lib/index.js",
     "./desktop": "./lib/desktop.js",
@@ -65,7 +65,7 @@
     "view": "lvy app.ts --jsxp"
   },
   "type": "module",
-  "version": "1.0.45",
+  "version": "1.0.46",
   "alemonjs": {
     "config": [
       {
@@ -138,5 +138,5 @@
       "root": "dist"
     }
   },
-  "gitHead": "b854a32247bd8695514622e22c0ddd9a4e1f291b"
+  "gitHead": "6c996f5366786f7135e06730bc6485763217d39d"
 }
