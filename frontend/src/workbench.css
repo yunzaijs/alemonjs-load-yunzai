@@ -1,0 +1,144 @@
+/* Console workbench palette */
+:root {
+  color-scheme: light;
+  --wc-page: #f8f8f6;
+  --wc-card: #ffffff;
+  --wc-rail: #e9e7e2;
+  --wc-field: #f6f5f2;
+  --wc-hover: #d8d5ce;
+  --wc-ink: #27231e;
+  --wc-dim: #665e51;
+  --wc-accent: #8e4b13;
+  --wc-active: #f8ecde;
+  --wc-on: #fff;
+  --wc-good: #2c7a4b;
+  --wc-ok: #edf7f0;
+  --wc-bad: #b23a3a;
+  --wc-err: #fdefef;
+  --wc-link: #215ed8;
+}
+:root.dark,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --wc-page: #191917;
+  --wc-card: #232321;
+  --wc-rail: #363632;
+  --wc-field: #373128;
+  --wc-hover: #4a4033;
+  --wc-ink: #f3ede1;
+  --wc-dim: #b4a795;
+  --wc-accent: #edb77e;
+  --wc-active: #463325;
+  --wc-on: #2d2015;
+  --wc-good: #7cc99b;
+  --wc-ok: #16271c;
+  --wc-bad: #e89487;
+  --wc-err: #331b18;
+  --wc-link: #94baff;
+}
+
+body {
+  background: var(--wc-page);
+  color: var(--wc-ink);
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+}
+:where(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--wc-accent);
+  outline-offset: 2px;
+}
+input {
+  accent-color: var(--wc-accent);
+}
+
+#root {
+  --alemonjs-primary-bg: var(--wc-card);
+  --alemonjs-primary-text: var(--wc-ink);
+  --alemonjs-sidebar-bg: var(--wc-card);
+  --alemonjs-sidebar-text: var(--wc-ink);
+  --alemonjs-secondary-bg: var(--wc-page);
+  --alemonjs-secondary-text: var(--wc-ink);
+  --alemonjs-card-bg: var(--wc-card);
+  --alemonjs-card-border: var(--wc-rail);
+  --alemonjs-button-bg: var(--wc-accent);
+  --alemonjs-button-bg-hover: color-mix(in srgb, var(--wc-accent) 92%, black);
+  --alemonjs-button-border: var(--wc-accent);
+  --alemonjs-button-text: var(--wc-on);
+  --alemonjs-input-bg: var(--wc-field);
+  --alemonjs-input-text: var(--wc-ink);
+  --alemonjs-input-border: var(--wc-rail);
+  --alemonjs-input-border-focus: var(--wc-accent);
+}
+
+#root .loader-shell {
+  background: var(--wc-page);
+  color: var(--wc-ink);
+}
+#root .loader-nav {
+  background: var(--wc-card);
+  border-right: 1px solid var(--wc-rail);
+}
+#root .loader-nav button.opacity-50 {
+  opacity: 1;
+  color: var(--wc-dim);
+}
+#root .loader-nav button:hover {
+  background: var(--wc-field);
+}
+#root .nav-active,
+#root .brand-badge {
+  background: var(--wc-active);
+  color: var(--wc-accent);
+  box-shadow: none;
+}
+#root .gradient-text {
+  background: none;
+  color: var(--wc-accent);
+  -webkit-text-fill-color: currentColor;
+}
+#root .nav-active::before,
+#root .section-accent::before {
+  background: var(--wc-accent);
+}
+#root .card-hover {
+  background: var(--wc-card);
+  border: 1px solid var(--wc-rail);
+  border-radius: 12px;
+}
+#root .card-hover:hover {
+  border-color: var(--wc-hover);
+  box-shadow: none;
+  transform: none;
+}
+#root .dependency-execute {
+  background: var(--wc-accent);
+  color: var(--wc-on);
+}
+
+#root .loader-shell .animate-fade-in.rounded-xl {
+  border: 1px solid var(--wc-rail);
+}
+#root .ant-switch.ant-switch-checked {
+  background: var(--wc-accent);
+}
+#root .ant-select .ant-select-selector {
+  background: var(--wc-field);
+  border-color: var(--wc-rail);
+  color: var(--wc-ink);
+}
+#root .ant-select-arrow {
+  color: var(--wc-dim);
+}
+.ant-select-dropdown {
+  background: var(--wc-card);
+}
+.ant-select-dropdown .ant-select-item {
+  color: var(--wc-ink);
+}
+.ant-select-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: var(--wc-active);
+  color: var(--wc-accent);
+}

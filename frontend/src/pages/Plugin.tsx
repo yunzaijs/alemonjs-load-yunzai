@@ -142,7 +142,7 @@ function TabBtn({ active, onClick, children }: { active: boolean; onClick: () =>
     <Button
       type='button'
       className={`px-3 py-1 text-[11px] rounded-lg font-medium ${active ? 'opacity-100' : 'opacity-45 hover:opacity-70'}`}
-      style={active ? { background: 'var(--alemonjs-primary-bg, rgba(128,128,128,.1))' } : undefined}
+      style={active ? { background: 'var(--wc-active)' } : undefined}
       onClick={onClick}
     >
       {children}
@@ -199,7 +199,7 @@ function RequiredPluginContent({
                 className='px-3 py-1 text-[11px] rounded-lg font-medium'
                 onClick={() => onAction('install_plugin', `安装 ${plugin.label}`, { plugin: plugin.aliases[0] })}
                 disabled={disabled}
-                style={{ background: 'linear-gradient(135deg, #d5c8b2 0%, #8f8c76 100%)' }}
+                style={{ background: 'var(--wc-accent)', color: 'var(--wc-on)' }}
               >
                 立即安装
               </Button>
@@ -531,9 +531,8 @@ export default function Plugin() {
   const isDisabled = !!loading || state.busy || isDesktopRuntime;
   const busyLabel = loading || (state.busy ? '处理中...' : '') || (lastAction ? `${lastAction}中...` : '处理中...');
   const genshinInstalled = state.plugins.some(item => item.name === 'genshin' || item.name === 'Yunzai-genshin');
-  const requiredPlugin = state.variant === 'miao' || (state.variant === 'trss' && genshinInstalled)
-    ? (state.catalog.find(item => item.dirName === 'miao-plugin') ?? null)
-    : null;
+  const requiredPlugin =
+    state.variant === 'miao' || (state.variant === 'trss' && genshinInstalled) ? (state.catalog.find(item => item.dirName === 'miao-plugin') ?? null) : null;
   const requiredInstalledPlugin = state.plugins.find(item => item.name === 'miao-plugin') ?? null;
 
   // 分组：目录内已安装 / 目录内未安装
@@ -683,7 +682,10 @@ export default function Plugin() {
                                   </div>
                                   <div className='text-[11px] opacity-40 mt-0.5 line-clamp-1'>{PLUGIN_DESC[p.dirName] ?? p.aliases.join(' / ')}</div>
                                   {p.requires?.map(required => (
-                                    <div key={required} className={`text-[11px] mt-1 ${installedPluginMap.has(required) ? 'text-green-500/80' : 'text-amber-500'}`}>
+                                    <div
+                                      key={required}
+                                      className={`text-[11px] mt-1 ${installedPluginMap.has(required) ? 'text-green-500/80' : 'text-amber-500'}`}
+                                    >
                                       {installedPluginMap.has(required) ? `依赖已安装：${required}` : `需要先安装：${required}`}
                                     </div>
                                   ))}
@@ -820,7 +822,10 @@ export default function Plugin() {
                         </div>
                         <div className='text-[11px] opacity-40 mt-0.5 line-clamp-1'>{PLUGIN_DESC[p.dirName] ?? p.aliases.join(' / ')}</div>
                         {p.requires?.map(required => (
-                          <div key={required} className={`text-[11px] mt-1 ${state.plugins.some(item => item.name === required) ? 'text-green-500/80' : 'text-amber-500'}`}>
+                          <div
+                            key={required}
+                            className={`text-[11px] mt-1 ${state.plugins.some(item => item.name === required) ? 'text-green-500/80' : 'text-amber-500'}`}
+                          >
                             {state.plugins.some(item => item.name === required) ? `依赖已安装：${required}` : `需要先安装：${required}`}
                           </div>
                         ))}
@@ -829,7 +834,7 @@ export default function Plugin() {
                             className='px-3 py-1 text-[11px] rounded-lg font-medium'
                             onClick={() => sendAction('install_plugin', `安装 ${p.label}`, { plugin: p.aliases[0] })}
                             disabled={isDisabled}
-                            style={{ background: 'linear-gradient(135deg, #d5c8b2 0%, #8f8c76 100%)' }}
+                            style={{ background: 'var(--wc-accent)', color: 'var(--wc-on)' }}
                           >
                             安装
                           </Button>
@@ -896,7 +901,7 @@ export default function Plugin() {
                               className='px-3 py-1 text-[11px] rounded-lg font-medium'
                               onClick={() => sendAction('install_plugin', `安装 ${item.label}`, { plugin: item.repoUrl })}
                               disabled={isDisabled}
-                              style={{ background: 'linear-gradient(135deg, #d5c8b2 0%, #8f8c76 100%)' }}
+                              style={{ background: 'var(--wc-accent)', color: 'var(--wc-on)' }}
                             >
                               安装
                             </Button>
@@ -1024,11 +1029,7 @@ export default function Plugin() {
               ) : (
                 <div className='space-y-2'>
                   {pluginArchives.map(entry => (
-                    <div
-                      key={entry.id}
-                      className='rounded-lg px-3 py-2 text-[11px] space-y-1'
-                      style={{ background: 'var(--alemonjs-primary-bg, rgba(128,128,128,.08))' }}
-                    >
+                    <div key={entry.id} className='rounded-lg px-3 py-2 text-[11px] space-y-1' style={{ background: 'var(--wc-active)' }}>
                       <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
                         <span className='font-medium'>{entry.originalName}</span>
                         <span className='opacity-50'>{formatSize(entry.size)}</span>

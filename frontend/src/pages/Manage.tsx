@@ -319,7 +319,7 @@ export default function Manage() {
             onClick={() => sendAction('install', '安装机器人')}
             disabled={!canInstall}
             reason={!canInstall ? getDisabledReason('install') : undefined}
-            style={{ background: 'linear-gradient(135deg, #d5c8b2 0%, #8f8c76 100%)' }}
+            style={{ background: 'var(--wc-accent)', color: 'var(--wc-on)' }}
           >
             安装机器人
           </ActionButton>

@@ -37,7 +37,7 @@ function NavItem({ active, onClick, children }: { active: boolean; onClick: () =
     <button
       onClick={onClick}
       className={`w-full text-left px-3 py-1.5 rounded-lg text-[13px] transition-colors duration-150 ${active ? 'font-semibold opacity-100 nav-active' : 'opacity-50 hover:opacity-75'}`}
-      style={active ? { background: 'var(--alemonjs-primary-bg, rgba(128,128,128,.08))' } : undefined}
+      style={active ? { background: 'var(--wc-active)' } : undefined}
     >
       {children}
     </button>
@@ -48,8 +48,8 @@ function Pill({ active, onClick, children, small }: { active: boolean; onClick: 
   return (
     <button
       onClick={onClick}
-      className={`shrink-0 rounded-full font-medium transition-colors whitespace-nowrap ${small ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'} ${active ? 'opacity-100' : 'opacity-40 hover:opacity-65'}`}
-      style={active ? { background: 'var(--alemonjs-primary-bg, rgba(128,128,128,.1))' } : undefined}
+      className={`shrink-0 rounded-full font-medium transition-colors whitespace-nowrap ${small ? 'px-2.5 py-1 text-[11px]' : 'px-2 py-1.5 text-xs'} ${active ? 'text-[var(--wc-accent)] font-semibold' : 'text-[var(--wc-dim)] hover:text-[var(--wc-ink)]'}`}
+      style={active ? { background: 'var(--wc-active)' } : undefined}
     >
       {children}
     </button>
@@ -77,7 +77,15 @@ export default function AppLayout() {
   const activeKey =
     configMatch?.[1] ??
     repoMatch?.[1] ??
-    (location.pathname === '/plugin' ? 'plugin' : location.pathname === '/logs' ? 'logs' : location.pathname === '/data' ? 'data' : location.pathname === '/dependency' ? 'dependency' : 'manage');
+    (location.pathname === '/plugin'
+      ? 'plugin'
+      : location.pathname === '/logs'
+        ? 'logs'
+        : location.pathname === '/data'
+          ? 'data'
+          : location.pathname === '/dependency'
+            ? 'dependency'
+            : 'manage');
   const isConfig = CONFIG_KEYS.has(activeKey);
   const isRepo = REPO_PAGE_KEYS.has(activeKey);
   const isLogs = activeKey === 'logs';
@@ -95,9 +103,9 @@ export default function AppLayout() {
   };
 
   return (
-    <SecondaryDiv className={`${isLogs ? 'h-screen overflow-hidden' : 'min-h-screen'} lg:h-screen lg:flex lg:overflow-hidden`}>
+    <SecondaryDiv className={`loader-shell ${isLogs ? 'h-screen overflow-hidden' : 'min-h-screen'} lg:h-screen lg:flex lg:overflow-hidden`}>
       {/* ── PC 侧边栏 ── */}
-      <SidebarDiv className='hidden lg:flex lg:flex-col w-44 shrink-0 px-2 py-3 overflow-y-auto' style={{ borderRight: '1px solid rgba(128,128,128,.08)' }}>
+      <SidebarDiv className='loader-nav hidden lg:flex lg:flex-col w-44 shrink-0 px-2 py-3 overflow-y-auto'>
         <div className='flex items-center gap-2 px-3 py-2 mb-3'>
           <button
             type='button'
@@ -188,7 +196,7 @@ export default function AppLayout() {
               <div className='rounded-full px-1.5 py-0.5 text-[9px] border border-current/10 opacity-45 shrink-0'>{APP_VERSION}</div>
             </div>
           </HeaderDiv>
-          <div className='flex gap-1.5 px-3 py-1.5'>
+          <div className='flex flex-wrap justify-between gap-0.5 px-2 py-1.5'>
             <Pill active={activeKey === 'manage'} onClick={() => go('/manage')}>
               管理
             </Pill>

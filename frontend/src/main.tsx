@@ -7,6 +7,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import router from './route';
+import './workbench.css';
 
 // 统一入口：
 // - desktop: 使用桌面容器注入的全局 API

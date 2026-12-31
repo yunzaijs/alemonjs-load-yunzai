@@ -78,7 +78,7 @@ function SaveBtn({ saved, saving }: { saved: boolean; saving: boolean }) {
     <Button
       type='submit'
       className={`px-3 py-1 rounded-lg text-[11px] font-semibold ${saved ? 'opacity-70' : ''}`}
-      style={!saved ? { background: 'linear-gradient(135deg, #d5c8b2 0%, #8f8c76 100%)' } : undefined}
+      style={!saved ? { background: 'var(--wc-accent)', color: 'var(--wc-on)' } : undefined}
     >
       {saving ? '保存中...' : saved ? '✓ 已保存' : '💾 保存'}
     </Button>
@@ -90,7 +90,7 @@ function TabBtn({ active, onClick, children }: { active: boolean; onClick: () =>
     <Button
       type='button'
       className={`px-3 py-1 text-[11px] rounded-lg font-medium ${active ? 'opacity-100' : 'opacity-45 hover:opacity-70'}`}
-      style={active ? { background: 'var(--alemonjs-primary-bg, rgba(128,128,128,.1))' } : undefined}
+      style={active ? { background: 'var(--wc-active)' } : undefined}
       onClick={onClick}
     >
       {children}
@@ -524,7 +524,7 @@ export default function Repo({ section }: { section: string }) {
               )}
 
               {currentArchiveStatus.archive ? (
-                <div className='rounded-lg px-3 py-2 text-[11px] space-y-1' style={{ background: 'var(--alemonjs-primary-bg, rgba(128,128,128,.08))' }}>
+                <div className='rounded-lg px-3 py-2 text-[11px] space-y-1' style={{ background: 'var(--wc-active)' }}>
                   <div className='flex flex-wrap gap-x-3 gap-y-1'>
                     <span>已保存：{currentArchiveStatus.archive.name}</span>
                     <span className='opacity-50'>{formatSize(currentArchiveStatus.archive.size)}</span>

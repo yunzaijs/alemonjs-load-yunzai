@@ -106,7 +106,7 @@ function SaveBtn({ saved, saving }: { saved: boolean; saving: boolean }) {
     <Button
       type='submit'
       className={`px-3 py-1 rounded-lg text-[11px] font-semibold ${saved ? 'opacity-70' : ''}`}
-      style={!saved ? { background: 'linear-gradient(135deg, #d5c8b2 0%, #8f8c76 100%)' } : undefined}
+      style={!saved ? { background: 'var(--wc-accent)', color: 'var(--wc-on)' } : undefined}
     >
       {saving ? '保存中...' : saved ? '✓ 已保存' : '💾 保存'}
     </Button>
