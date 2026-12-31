@@ -18,6 +18,7 @@
     "./package": "./package.json"
   },
   "scripts": {
+    "release": "npx --yes --package=alemonjs@2.1.154 alemonc publish --no-tag",
     "dev": "lvy app.ts --serverPort 17187",
     "start": "npx --yes pm2 startOrRestart pm2.config.cjs",
     "app": "node index.js",
