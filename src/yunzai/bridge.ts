@@ -526,7 +526,10 @@ function normalizeButtonSpecs(value: any): ButtonSpec[][] {
           type
         };
 
-        return { title, data: typeof actionData === 'string' ? actionData : JSON.stringify(actionData), options };
+        const data = typeof actionData === 'string' ? actionData : JSON.stringify(actionData);
+
+        // 仅规范填入输入框的命令，保留回调令牌和链接。
+        return { title, data: type === 'command' && data ? '/' + data.replace(/^[!！#＃+*／/]+/, '') : data, options };
       });
   });
 }
@@ -1315,11 +1318,11 @@ function extractAtUsers(event: any): { userId: string; userName?: string }[] {
   const seen = new Set<string>();
 
   const push = (id: any, name: any): void => {
-    if (id === null || id === undefined) return;
+    if (id === null || id === undefined) { return; }
 
     const userId = String(id).trim();
 
-    if (!userId || seen.has(userId)) return;
+    if (!userId || seen.has(userId)) { return; }
 
     seen.add(userId);
     users.push({ userId, userName: name === null || name === undefined ? '' : String(name) });
@@ -1330,7 +1333,7 @@ function extractAtUsers(event: any): { userId: string; userName?: string }[] {
 
     if (v && Array.isArray(v.message)) {
       for (const seg of v.message) {
-        if (seg?.type !== 'at') continue;
+        if (seg?.type !== 'at') { continue; }
 
         push(seg.data?.qq ?? seg.qq, seg.data?.text ?? seg.text);
       }
@@ -1359,20 +1362,20 @@ function toFlag(v: any): boolean {
 }
 
 function extractAtMeFlag(event: any): boolean {
-  if (!event) return false;
+  if (!event) { return false; }
 
   const direct = event.IsAtMe ?? event.isAtMe ?? event.AtMe ?? event.atMe;
 
-  if (direct !== null && direct !== undefined && direct !== '') return toFlag(direct);
+  if (direct !== null && direct !== undefined && direct !== '') { return toFlag(direct); }
 
   const v = event.value;
 
   if (v) {
-    if (v.IsAtMe !== undefined) return toFlag(v.IsAtMe);
+    if (v.IsAtMe !== undefined) { return toFlag(v.IsAtMe); }
 
     if (Array.isArray(v.mentions)) {
       for (const m of v.mentions) {
-        if (m && (m.bot === true || m.is_you === true)) return true;
+        if (m && (m.bot === true || m.is_you === true)) { return true; }
       }
     }
   }
@@ -1432,6 +1435,12 @@ function dispatchEventToWorker(id: string, e: EventsEnum): void {
 }
 
 export default (e: EventsEnum, next: Next) => {
+  if ((e.name === 'message.create' || e.name === 'private.message.create') && !/^\/\S/.test(e.MessageText ?? '')) {
+    next();
+
+    return;
+  }
+
   if (!manager.isReady) {
     next();
 

@@ -532,7 +532,7 @@ class YunzaiManager {
     }
 
     if (missing.length > 0) {
-      throw new Error(`当前为 Miao-Yunzai，缺少必要插件: ${missing.join(', ')}。请先发送 #yz安装插件miao，安装完成后再发送 #yz启动`);
+      throw new Error(`当前为 Miao-Yunzai，缺少必要插件: ${missing.join(', ')}。请先发送 /yz安装插件miao，安装完成后再发送 /yz启动`);
     }
   }
 
@@ -598,7 +598,7 @@ class YunzaiManager {
       } else if (code !== 0 && this.restartCount >= this.maxRestarts) {
         // 自动重启耗尽 → 标记失败，下次启动不自动启动
         this.markStartFailed();
-        logger.error('[Yunzai] 自动重启次数耗尽，下次启动将不会自动启动。请排查问题后发送 #yz启动');
+        logger.error('[Yunzai] 自动重启次数耗尽，下次启动将不会自动启动。请排查问题后发送 /yz启动');
       }
     });
 
@@ -760,7 +760,7 @@ class YunzaiManager {
    * bridge 会把所有消息直接 next() 跳过，Yunzai 一条消息都收不到。
    */
   private markReady(pluginCount: number): void {
-    if (this.ready) return;
+    if (this.ready) { return; }
 
     this.ready = true;
     this.restartCount = 0;
@@ -818,7 +818,7 @@ class YunzaiManager {
 
   private beginTask(name: string): void {
     if (this.taskName) {
-      throw new Error(`正在${this.taskName}，请等待完成或发送 #yz取消`);
+      throw new Error(`正在${this.taskName}，请等待完成或发送 /yz取消`);
     }
     this.taskName = name;
     this.taskCancelled = false;

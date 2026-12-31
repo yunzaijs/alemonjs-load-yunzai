@@ -38,7 +38,7 @@ mock.timers.enable({ apis: ['setTimeout'] });
 const { default: bridge } = await import('../../lib/yunzai/bridge.js');
 const event = platform => ({
   name: 'message.create', Platform: platform, BotId: 'bot', GuildId: 'group', ChannelId: 'group',
-  UserId: 'user', MessageId: 'message', MessageText: 'hello'
+  UserId: 'user', MessageId: 'message', MessageText: '/hello'
 });
 bridge(event('qq-bot'), noop);
 const msgId = events.at(-1).id;

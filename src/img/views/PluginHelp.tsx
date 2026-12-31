@@ -75,9 +75,9 @@ export default function PluginHelp({ data }: PluginHelpProps) {
                     <div className='text-[10px] text-yz-sub mt-0.5 truncate'>{p.dirName}</div>
                     <div className='text-[11px] text-yz-gray truncate mt-0.5'>{'别名: ' + p.aliases.join(' / ')}</div>
                     <div className='flex gap-1.5 mt-1 flex-wrap'>
-                      <span className='text-[10px] text-yz-green bg-white rounded px-1 py-0.5'>{'#yz插件说明' + p.aliases[0]}</span>
-                      <span className='text-[10px] text-yz-blue bg-white rounded px-1 py-0.5'>{'#yz更新插件' + p.aliases[0]}</span>
-                      <span className='text-[10px] text-yz-red bg-white rounded px-1 py-0.5'>{'#yz卸载插件' + p.aliases[0]}</span>
+                      <span className='text-[10px] text-yz-green bg-white rounded px-1 py-0.5'>{'/yz插件说明' + p.aliases[0]}</span>
+                      <span className='text-[10px] text-yz-blue bg-white rounded px-1 py-0.5'>{'/yz更新插件' + p.aliases[0]}</span>
+                      <span className='text-[10px] text-yz-red bg-white rounded px-1 py-0.5'>{'/yz卸载插件' + p.aliases[0]}</span>
                     </div>
                   </div>
                 );
@@ -107,19 +107,19 @@ export default function PluginHelp({ data }: PluginHelpProps) {
                     <div className='text-[10px] text-yz-sub mt-0.5 truncate'>{p.dirName}</div>
                     <div className='text-[11px] text-yz-gray truncate mt-0.5'>{'别名: ' + p.aliases.join(' / ')}</div>
                     <div className='mt-1'>
-                      <span className='text-[10px] font-bold text-yz-blue bg-white rounded px-1.5 py-0.5'>{'#yz安装插件' + p.aliases[0]}</span>
+                      <span className='text-[10px] font-bold text-yz-blue bg-white rounded px-1.5 py-0.5'>{'/yz安装插件' + p.aliases[0]}</span>
                     </div>
                   </div>
                 );
               })}
             </div>
-            <div className='text-[11px] text-yz-gray mt-2 text-center'>{'支持 #yz安装插件<仓库地址> 直装 · 也可在配置文件中自定义 · 别名不区分大小写'}</div>
+            <div className='text-[11px] text-yz-gray mt-2 text-center'>{'支持 /yz安装插件<仓库地址> 直装 · 也可在配置文件中自定义 · 别名不区分大小写'}</div>
           </div>
         )}
 
         {/* ═══ 底部 ═══ */}
         <div className='bg-yz-card rounded-xl py-2.5 px-4 shadow-sm flex items-center justify-between'>
-          <span className='text-xs text-yz-sub'>💡 发送 #yz帮助 查看管理指令</span>
+          <span className='text-xs text-yz-sub'>💡 发送 /yz帮助 查看管理指令</span>
           <span className='text-xs text-[#b0a18a]'>Powered by alemonjs</span>
         </div>
       </div>

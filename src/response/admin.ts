@@ -35,7 +35,7 @@ export default async (e: EventsEnum, next: Next) => {
   }
 
   const [message] = useMessage(event);
-  const cmd = event.MessageText.replace(/^(\/|#|＃)(yz|云崽)\s*/, '').trim();
+  const cmd = event.MessageText.replace(/^(\/)(yz|云崽)\s*/, '').trim();
   const isQQBot = e.Platform === 'qq-bot';
 
   /** 安全发送文本（QQ Bot 自动过滤 URL） */
@@ -61,17 +61,17 @@ export default async (e: EventsEnum, next: Next) => {
 
     // ── 重复指令拦截 ──
     if (manager.isBusy) {
-      reply(`正在${manager.busyTaskName}，请等待完成或发送 #yz取消`);
+      reply(`正在${manager.busyTaskName}，请等待完成或发送 /yz取消`);
 
       return;
     }
 
     if (cmd.startsWith('安装插件')) {
-      // #yz安装插件xxx — 别名或仓库地址安装插件
+      // /yz安装插件xxx — 别名或仓库地址安装插件
       const arg = cmd.replace('安装插件', '').trim();
 
       if (!arg) {
-        reply('用法: #yz安装插件<别名或仓库地址>\n例: #yz安装插件miao\n例: #yz安装插件https://github.com/xxx/my-plugin.git');
+        reply('用法: /yz安装插件<别名或仓库地址>\n例: /yz安装插件miao\n例: /yz安装插件https://github.com/xxx/my-plugin.git');
 
         return;
       }
@@ -80,7 +80,7 @@ export default async (e: EventsEnum, next: Next) => {
       if (plugin) {
         reply(`正在安装插件 ${plugin.label}...`);
         await manager.installPlugin(plugin);
-        reply(`${plugin.label} 安装完成（含依赖）。如需生效请发送 #yz重启`);
+        reply(`${plugin.label} 安装完成（含依赖）。如需生效请发送 /yz重启`);
       } else if (/^(https?:\/\/|git@)/.test(arg)) {
         const dirName =
           arg
@@ -90,31 +90,31 @@ export default async (e: EventsEnum, next: Next) => {
 
         reply(isQQBot ? `正在安装插件 ${dirName}...` : `正在安装插件 ${dirName}...\n仓库: ${arg}`);
         await manager.installPlugin({ dirName, repoUrl: arg, label: dirName });
-        reply(`${dirName} 安装完成（含依赖）。如需生效请发送 #yz重启`);
+        reply(`${dirName} 安装完成（含依赖）。如需生效请发送 /yz重启`);
       } else {
         reply(`未知插件「${arg}」，请使用别名或完整仓库地址`);
       }
     } else if (cmd.startsWith('安装依赖')) {
       reply('依赖会在安装、启动、更新及插件变更时自动同步；正在执行一次手动修复...');
       await manager.installDeps();
-      reply('依赖修复完成。如需生效请发送 #yz重启');
+      reply('依赖修复完成。如需生效请发送 /yz重启');
     } else if (cmd.startsWith('安装浏览器')) {
       reply('正在安装 Puppeteer Chrome 浏览器，下载可能需要几分钟...');
       await manager.installBrowser();
       reply('Puppeteer Chrome 浏览器安装完成，现在可重新发送原指令');
     } else if (cmd.startsWith('安装')) {
-      // #yz安装 [仓库地址] — 安装 Yunzai 框架本体
+      // /yz安装 [仓库地址] — 安装 Yunzai 框架本体
       const arg = cmd.replace('安装', '').trim();
       const repo = arg || getDefaultRepo();
 
       reply(isQQBot ? '正在安装 Yunzai...' : `正在安装 Yunzai...\n仓库: ${repo}`);
       await manager.install(repo);
-      reply('Yunzai 安装完成，依赖已自动准备。请发送 #yz启动');
+      reply('Yunzai 安装完成，依赖已自动准备。请发送 /yz启动');
     } else if (cmd.startsWith('更新插件')) {
       const arg = cmd.replace('更新插件', '').trim();
 
       if (!arg) {
-        reply('用法: #yz更新插件<别名> 或 #yz强制更新插件<别名>\n例: #yz更新插件miao');
+        reply('用法: /yz更新插件<别名> 或 /yz强制更新插件<别名>\n例: /yz更新插件miao');
 
         return;
       }
@@ -128,12 +128,12 @@ export default async (e: EventsEnum, next: Next) => {
       reply(`正在更新插件 ${plugin.label}...`);
       const out = await manager.updatePlugin(plugin);
 
-      reply(`${plugin.label} 更新完成。如需生效请发送 #yz重启\n${out.slice(0, 200)}`);
+      reply(`${plugin.label} 更新完成。如需生效请发送 /yz重启\n${out.slice(0, 200)}`);
     } else if (cmd.startsWith('强制更新插件')) {
       const arg = cmd.replace('强制更新插件', '').trim();
 
       if (!arg) {
-        reply('用法: #yz强制更新插件<别名>\n例: #yz强制更新插件miao');
+        reply('用法: /yz强制更新插件<别名>\n例: /yz强制更新插件miao');
 
         return;
       }
@@ -147,7 +147,7 @@ export default async (e: EventsEnum, next: Next) => {
       reply(`正在强制更新插件 ${plugin.label}...`);
       const out = await manager.updatePlugin(plugin, true);
 
-      reply(`${plugin.label} 强制更新完成。如需生效请发送 #yz重启\n${out.slice(0, 200)}`);
+      reply(`${plugin.label} 强制更新完成。如需生效请发送 /yz重启\n${out.slice(0, 200)}`);
     } else if (cmd.startsWith('强制更新')) {
       reply('正在强制更新 Yunzai...');
       const out = await manager.updateAll(true);
@@ -195,7 +195,7 @@ export default async (e: EventsEnum, next: Next) => {
       const arg = cmd.replace('卸载插件', '').trim();
 
       if (!arg) {
-        reply('用法: #yz卸载插件<别名>\n例: #yz卸载插件miao');
+        reply('用法: /yz卸载插件<别名>\n例: /yz卸载插件miao');
 
         return;
       }
@@ -208,7 +208,7 @@ export default async (e: EventsEnum, next: Next) => {
       }
       reply(`正在卸载插件 ${plugin.label}...`);
       await manager.uninstallPlugin(plugin);
-      reply(`${plugin.label} 已卸载。如需生效请发送 #yz重启`);
+      reply(`${plugin.label} 已卸载。如需生效请发送 /yz重启`);
     } else if (cmd.startsWith('卸载')) {
       reply('正在卸载 Yunzai...');
       await manager.uninstall();

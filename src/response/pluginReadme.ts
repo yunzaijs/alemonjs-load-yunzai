@@ -13,13 +13,13 @@ export default async (e: EventsEnum) => {
 
   const [message] = useMessage(event);
 
-  // 提取别名：去掉前缀 #yz插件说明
-  const alias = e.MessageText.replace(/^(\/|#|＃)(yz|云崽)\s*插件说明\s*/, '').trim();
+  // 提取别名：去掉前缀 /yz插件说明
+  const alias = e.MessageText.replace(/^(\/)(yz|云崽)\s*插件说明\s*/, '').trim();
 
   if (!alias) {
     const format = Format.create();
 
-    format.addText('用法: #yz插件说明<别名>\n例: #yz插件说明miao');
+    format.addText('用法: /yz插件说明<别名>\n例: /yz插件说明miao');
     void message.send({ format });
 
     return;

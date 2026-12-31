@@ -144,5 +144,5 @@ export class OneBotWebCredentials {
 }
 
 export function needsQQWebCredentials(message: string): boolean {
-  return /^#(?:(?:查|发|删)群?公告|今日打卡)/.test(message.trim());
+  return /^[#/](?:(?:查|发|删)群?公告|今日打卡)/.test(message.trim());
 }

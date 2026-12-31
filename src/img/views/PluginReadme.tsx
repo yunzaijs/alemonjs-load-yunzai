@@ -59,7 +59,7 @@ export default function PluginReadme({ data }: PluginReadmeProps) {
 
         {/* ═══ 底部 ═══ */}
         <div className='bg-yz-card rounded-xl py-2.5 px-4 shadow-sm flex items-center justify-between'>
-          <span className='text-xs text-yz-sub'>💡 发送 #yz插件帮助 查看插件列表</span>
+          <span className='text-xs text-yz-sub'>💡 发送 /yz插件帮助 查看插件列表</span>
           <span className='text-xs text-[#b0a18a]'>Powered by alemonjs</span>
         </div>
       </div>

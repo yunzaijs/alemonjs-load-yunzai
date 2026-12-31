@@ -57,7 +57,7 @@ mock.module(new URL('../../lib/yunzai/qq-material-cache.js', import.meta.url).hr
 } });
 mock.timers.enable({ apis: ['setTimeout'] });
 const { default: bridge } = await import('../../lib/yunzai/bridge.js');
-const event = { name: 'message.create', Platform: 'qq-bot', BotId: 'bot', GuildId: 'group', ChannelId: 'group', UserId: 'user', MessageId: 'message', MessageText: 'hello' };
+const event = { name: 'message.create', Platform: 'qq-bot', BotId: 'bot', GuildId: 'group', ChannelId: 'group', UserId: 'user', MessageId: 'message', MessageText: '/hello' };
 bridge(event, noop);
 const id = events.at(-1).id;
 const image = { type: 'image', data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jA1sAAAAASUVORK5CYII=' };
@@ -79,6 +79,7 @@ try {
   assert.match(calls[0].format[1].value, /qqbot-media:\/\/image\/v1\/r-1/);
   assert.match(calls[0].format[1].value, /^!\[图片 #0 #0\]\(qqbot-media:/, 'image carries the size annotation QQ clients require');
   assert.equal(calls[0].format[2].value, md.data);
+  assert.equal(calls[0].format[3].value[0].value[0].options.data, '/更新');
   const callbackMsg = { type: 'button', data: '', buttonData: [[{ text: '卡片', callback: '#卡片' }, { text: '主页', link: 'https://example.com' }]] };
   assert.equal((await request({ contents: [text, callbackMsg] })).ok, true);
   const callbackGroup = calls[0].format.find(item => item.type === 'BT.group');

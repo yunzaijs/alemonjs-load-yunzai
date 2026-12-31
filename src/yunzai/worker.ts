@@ -499,6 +499,7 @@ function injectGlobals(): void {
 
     download: async (url: string, file?: string, opts?: any) => {
       const response = await fetch(url, opts && typeof opts === 'object' ? opts : undefined);
+
       if (!response.ok) {
         throw new Error(`下载失败 HTTP ${response.status}: ${url}`);
       }
@@ -508,9 +509,11 @@ function injectGlobals(): void {
 
       if (!target || (await botInstance.fsStat(target))?.isDirectory?.()) {
         let name = decodeURIComponent(new URL(url).pathname.split('/').filter(Boolean).pop() ?? '') || `file_${Date.now()}`;
+
         if (!path.extname(name)) {
           const ext = response.headers.get('content-type')?.split(';')[0]?.split('/')[1];
-          if (ext) name += `.${ext}`;
+
+          if (ext) { name += `.${ext}`; }
         }
         target = target ? path.join(target, name) : name;
       } else {
@@ -518,6 +521,7 @@ function injectGlobals(): void {
       }
 
       await fs.promises.writeFile(target, buffer);
+
       return { url, file: target, buffer };
     },
 
@@ -1263,16 +1267,16 @@ function safeInt(v: any, fallback: number): number {
 }
 
 function preserveId(v: any, fallback: number | string): any {
-  if (v === null || v === undefined) return fallback;
+  if (v === null || v === undefined) { return fallback; }
 
   const text = String(v).trim();
 
-  if (!text) return fallback;
+  if (!text) { return fallback; }
 
   if (/^-?\d+$/.test(text)) {
     const n = Number(text);
 
-    if (Number.isSafeInteger(n)) return n;
+    if (Number.isSafeInteger(n)) { return n; }
   }
 
   return text;
@@ -1556,7 +1560,7 @@ function buildEvent(data: IPCEventMessage['data'], msgId: string) {
     for (const u of data.atUsers) {
       const uid = preserveId(u.userId, 0);
 
-      if (!uid) continue;
+      if (!uid) { continue; }
 
       messageParts.push({ type: 'at', qq: uid, text: u.userName ?? '' });
     }
@@ -1695,9 +1699,9 @@ let PluginsLoader: any = null;
 
 /**
  * 需要拦截的 Yunzai 内部危险指令（重启/关机/更新会破坏 Worker 生命周期管理）
- * 这些指令应通过 #yz前缀 由 AlemonJS 管理层处理
+ * 这些指令应通过 /yz前缀 由 AlemonJS 管理层处理
  */
-const BLOCKED_COMMANDS = /^#(重启|停机|关机|(强制)?更新|(静默)?全部(强制)?更新)$/;
+const BLOCKED_COMMANDS = /^[#/](重启|停机|关机|(强制)?更新|(静默)?全部(强制)?更新)$/;
 
 /**
  * 在 Bot 上发射 icqq 风格的分层事件
@@ -1977,7 +1981,9 @@ async function main(): Promise<void> {
 
   let botOnlineEmitted = false;
   const emitBotOnline = () => {
-    if (botOnlineEmitted) { return; }
+    if (botOnlineEmitted) {
+      return;
+    }
     botOnlineEmitted = true;
     try {
       (globalThis as any).Bot?.emit?.('online');
@@ -2007,10 +2013,10 @@ async function main(): Promise<void> {
           };
           try {
             // 拦截 Yunzai 内部的重启/关机/更新指令
-            const rawMsg = String(e.msg ?? '').trim();
+            const rawMsg = String([e.msg, msg.data.messageText].find(Boolean) ?? '').trim();
 
             if (BLOCKED_COMMANDS.test(rawMsg)) {
-              const hint = rawMsg.includes('更新') ? '#yz更新' : rawMsg.includes('重启') ? '#yz重启' : '#yz停止';
+              const hint = rawMsg.includes('更新') ? '/yz更新' : rawMsg.includes('重启') ? '/yz重启' : '/yz停止';
 
               e.reply(`该指令已被接管，请使用 ${hint}`);
               ipcSend({ type: 'done', id: msg.id, replied: true });

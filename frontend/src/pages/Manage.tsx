@@ -364,7 +364,7 @@ export default function Manage() {
             </div>
           </div>
 
-          <div className='text-[10px] opacity-30 text-center'>💡 前缀支持 # ! / · 可用 #yz 或 #云崽</div>
+          <div className='text-[10px] opacity-30 text-center'>💡 管理指令只支持 /yz 或 /云崽</div>
         </PrimaryDiv>
       )}
 

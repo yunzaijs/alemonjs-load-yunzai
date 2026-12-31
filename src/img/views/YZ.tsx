@@ -6,9 +6,9 @@ import HTML from './HTML.js';
 // ─── 数据 ───
 
 const INSTALL_FLOW = [
-  { step: '①', label: '安装Yunzai', cmd: '#yz安装', desc: '自动准备运行依赖' },
-  { step: '②', label: '安装插件', cmd: '#yz安装插件<别名>', desc: '按需安装插件及依赖' },
-  { step: '③', label: '启动', cmd: '#yz启动', desc: '启动前自动校验依赖' }
+  { step: '①', label: '安装Yunzai', cmd: '/yz安装', desc: '自动准备运行依赖' },
+  { step: '②', label: '安装插件', cmd: '/yz安装插件<别名>', desc: '按需安装插件及依赖' },
+  { step: '③', label: '启动', cmd: '/yz启动', desc: '启动前自动校验依赖' }
 ];
 
 type ColorKey = 'green' | 'blue' | 'orange' | 'red';
@@ -21,27 +21,27 @@ const COLOR_CLASSES: Record<ColorKey, { text: string; bg: string; border: string
 };
 
 const CONTROLS: { cmd: string; desc: string; color: ColorKey }[] = [
-  { cmd: '#yz安装', desc: '安装 Yunzai 框架', color: 'green' },
-  { cmd: '#yz安装插件', desc: '安装指定插件', color: 'green' },
-  { cmd: '#yz安装浏览器', desc: '安装Chrome', color: 'blue' },
-  { cmd: '#yz启动', desc: '启动 Worker', color: 'green' },
-  { cmd: '#yz停止', desc: '停止 Worker', color: 'orange' },
-  { cmd: '#yz重启', desc: '停止后重新启动', color: 'blue' },
-  { cmd: '#yz更新', desc: '拉取代码+装依赖+重启', color: 'blue' },
-  { cmd: '#yz强制更新', desc: '重置本地+更新+装依赖', color: 'red' },
-  { cmd: '#yz更新插件', desc: '更新指定插件', color: 'blue' },
-  { cmd: '#yz强制更新插件', desc: '重置+更新指定插件', color: 'red' }
+  { cmd: '/yz安装', desc: '安装 Yunzai 框架', color: 'green' },
+  { cmd: '/yz安装插件', desc: '安装指定插件', color: 'green' },
+  { cmd: '/yz安装浏览器', desc: '安装Chrome', color: 'blue' },
+  { cmd: '/yz启动', desc: '启动 Worker', color: 'green' },
+  { cmd: '/yz停止', desc: '停止 Worker', color: 'orange' },
+  { cmd: '/yz重启', desc: '停止后重新启动', color: 'blue' },
+  { cmd: '/yz更新', desc: '拉取代码+装依赖+重启', color: 'blue' },
+  { cmd: '/yz强制更新', desc: '重置本地+更新+装依赖', color: 'red' },
+  { cmd: '/yz更新插件', desc: '更新指定插件', color: 'blue' },
+  { cmd: '/yz强制更新插件', desc: '重置+更新指定插件', color: 'red' }
 ];
 
 const TOOLS: { cmd: string; desc: string; color: ColorKey }[] = [
-  { cmd: '#yz状态', desc: '查看当前运行状态', color: 'orange' },
-  { cmd: '#yz取消', desc: '取消正在执行的任务', color: 'orange' },
-  { cmd: '#yz插件帮助', desc: '查看插件列表', color: 'green' },
-  { cmd: '#yz插件说明', desc: '查看插件 README', color: 'green' },
-  { cmd: '#yz日志清理', desc: '清理所有日志文件', color: 'orange' },
-  { cmd: '#yz卸载插件', desc: '卸载指定插件', color: 'red' },
-  { cmd: '#yz卸载', desc: '停止并删除 Yunzai', color: 'red' },
-  { cmd: '#yz帮助', desc: '查看本帮助图', color: 'orange' }
+  { cmd: '/yz状态', desc: '查看当前运行状态', color: 'orange' },
+  { cmd: '/yz取消', desc: '取消正在执行的任务', color: 'orange' },
+  { cmd: '/yz插件帮助', desc: '查看插件列表', color: 'green' },
+  { cmd: '/yz插件说明', desc: '查看插件 README', color: 'green' },
+  { cmd: '/yz日志清理', desc: '清理所有日志文件', color: 'orange' },
+  { cmd: '/yz卸载插件', desc: '卸载指定插件', color: 'red' },
+  { cmd: '/yz卸载', desc: '停止并删除 Yunzai', color: 'red' },
+  { cmd: '/yz帮助', desc: '查看本帮助图', color: 'orange' }
 ];
 
 /** 总页数 */
@@ -147,7 +147,7 @@ export default function MihoyoHelp({ data: _data }: MihoyoHelpProps) {
 
         {/* ═══ 底部 ═══ */}
         <div className='bg-yz-card rounded-xl py-2.5 px-4 shadow-sm flex items-center justify-between'>
-          <span className='text-xs text-yz-sub'>💡 前缀支持 # ! / · 可用 #yz 或 #云崽</span>
+          <span className='text-xs text-yz-sub'>💡 管理指令只支持 /yz 或 /云崽</span>
           <span className='text-xs text-[#b0a18a]'>Powered by alemonjs</span>
         </div>
       </div>

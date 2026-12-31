@@ -46,7 +46,7 @@ mock.timers.enable({ apis: ['setTimeout'] });
 const { default: bridge } = await import('../../lib/yunzai/bridge.js');
 const event = botId => ({
   name: 'message.create', Platform: 'onebot', BotId: botId, GuildId: '20001', ChannelId: '20001',
-  UserId: '10001', MessageId: botId, MessageText: 'hello',
+  UserId: '10001', MessageId: botId, MessageText: '/hello',
   value: { post_type: 'message', self_id: botId, message_id: botId, user_id: 10001, group_id: 20001, message: [] }
 });
 const flush = () => new Promise(resolve => setImmediate(resolve));
@@ -56,6 +56,12 @@ const api = async (msgId, action, params, rawOneBot = false) => {
   return responses.at(-1);
 };
 
+for (const prefix of ['#', '＃', '!', '！', '／', '+', '*', '']) {
+  let passed = 0;
+  bridge({ ...event('100'), MessageText: prefix + 'hello' }, () => { passed++; });
+  assert.equal(passed, 1);
+  assert.equal(sent.length, 0);
+}
 bridge(event('123456'), noop);
 await clientReady;
 const firstId = sent[0].id;
