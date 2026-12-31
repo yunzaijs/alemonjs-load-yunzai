@@ -30,3 +30,8 @@ CLAUDE.md
 .omc
 /Miao-Yunzai
 /Yunzai
+
+# Local development
+.DS_Store
+.cache/
+coverage/
