@@ -1,6 +1,6 @@
 import MihoyoHelp, { MHY_TOTAL_PAGES } from '@src/img/views/YZ';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({
@@ -25,7 +25,7 @@ export default async (e: EventsEnum) => {
     data: { page, totalPages: MHY_TOTAL_PAGES }
   });
 
-  if (typeof img === 'boolean') {
+  if (!img) {
     const format = Format.create();
 
     const md = Format.createMarkdown();

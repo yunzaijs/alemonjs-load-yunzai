@@ -466,6 +466,60 @@
     "@parcel/watcher-win32-arm64" "2.6.0"
     "@parcel/watcher-win32-x64" "2.6.0"
 
+"@pixel.js/shotium-darwin-arm64@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium-darwin-arm64/-/shotium-darwin-arm64-0.15.0.tgz#fb1dd2a89ce0ff3dbe2c9ad6ba55a8f82820b282"
+  integrity sha512-oI3u61exVj0vx3JnF5BycJ5PV7oZ8Kp/NPdTtPlrSDXtynw/cZ1pEm/3eeHYp/0krbDRe5ulTbr/RP7fU5T2tg==
+
+"@pixel.js/shotium-darwin-x64@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium-darwin-x64/-/shotium-darwin-x64-0.15.0.tgz#81719f600bcb4af51c83a261b85144f834bb0e65"
+  integrity sha512-dz8YIjF9O/n8R9yePeUneqP1SCMZxFEyxTsGnlCsRnsFGTA+g9pwehCMz5M3pn4Kv+dJl6F9utlUeCxSjq+RlQ==
+
+"@pixel.js/shotium-linux-arm64-musl@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium-linux-arm64-musl/-/shotium-linux-arm64-musl-0.15.0.tgz#633e09e6ac88f1c3766007ecf3cc9032c3c440f9"
+  integrity sha512-rSLA3Jv0ds7Kb+P6alqaTbK34dbEdA7gViYB2GOSHVek8hUgTOK1Xm7mGLO8w+uWOxGUzfrIRAui/FMi48W++Q==
+
+"@pixel.js/shotium-linux-arm64@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium-linux-arm64/-/shotium-linux-arm64-0.15.0.tgz#3e24fbfdab7f2d6e59841331d41fd8844133be9c"
+  integrity sha512-a8MfDBZjOgLQCTAGs9aL3BqW8PJ2kGfm7GNegO5GOSWcBnURlxLw+EEcHp2/fUBs/LgeeGuJN3/iNQdP33eIKA==
+
+"@pixel.js/shotium-linux-x64-musl@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium-linux-x64-musl/-/shotium-linux-x64-musl-0.15.0.tgz#16253523b605a475713166e022d90ef0e8980095"
+  integrity sha512-Ng5GwmLCJ+2M00giT3a5CcwQQTvHKGv/LA6oP06zObixerOKzrDlu16++WI7dw6tWi+i4CJZ+rQjyN0AZyr8bg==
+
+"@pixel.js/shotium-linux-x64@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium-linux-x64/-/shotium-linux-x64-0.15.0.tgz#6ea1ba9ebf4071f4265487581b50cce6821bdaf3"
+  integrity sha512-LXy059FdRyJenJ+ReVwchiJBqOoZPJWW1t7thNObxDpIv+29QtGm1WGLTBJDWquZjpPP/VS9hIg8MbxdPtUd8A==
+
+"@pixel.js/shotium-win32-arm64@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium-win32-arm64/-/shotium-win32-arm64-0.15.0.tgz#85f2441bfec96656fddfc6656cdf48417af4c181"
+  integrity sha512-HVr9NLDo5gzqXwWXCjpKS4jEhnQJxV71ohEXmz4WWTDvJxtwkYow07oOpi2YkQLWF1Ap+cfHD48MuinsLX5lkA==
+
+"@pixel.js/shotium-win32-x64@0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium-win32-x64/-/shotium-win32-x64-0.15.0.tgz#a7fe0432c1c70b23c18a55860c82e4f0356dfb10"
+  integrity sha512-5YZPx1y9QCJVDry8/Xfs65GqSD50bmJWmr5F19nrP4CUDa+lVqUbOXAHpAtMPjitpFgwqFRzPReo9sEmyK5gJA==
+
+"@pixel.js/shotium@^0.15.0":
+  version "0.15.0"
+  resolved "https://registry.npmmirror.com/@pixel.js/shotium/-/shotium-0.15.0.tgz#b67e9bdaa5f42678a00919237cec22e60547be60"
+  integrity sha512-h2vN+MD9VdG9+KOND0ahXPSvdhrQvsofN5eieVVNovbm70UVbkxrU/EvkM9KB8R7AhDIs+qrnWulLNtGp111UA==
+  optionalDependencies:
+    "@pixel.js/shotium-darwin-arm64" "0.15.0"
+    "@pixel.js/shotium-darwin-x64" "0.15.0"
+    "@pixel.js/shotium-linux-arm64" "0.15.0"
+    "@pixel.js/shotium-linux-arm64-musl" "0.15.0"
+    "@pixel.js/shotium-linux-x64" "0.15.0"
+    "@pixel.js/shotium-linux-x64-musl" "0.15.0"
+    "@pixel.js/shotium-win32-arm64" "0.15.0"
+    "@pixel.js/shotium-win32-x64" "0.15.0"
+
 "@pm2/agent@~2.0.0":
   version "2.0.4"
   resolved "https://registry.npmmirror.com/@pm2/agent/-/agent-2.0.4.tgz#a6699a6c57741492129776eb5a7abc15e50672cb"
@@ -3793,10 +3847,10 @@ jsonfile@^4.0.0:
     object.assign "^4.1.4"
     object.values "^1.1.6"
 
-jsxp@^1.4.0:
-  version "1.4.0"
-  resolved "https://registry.npmmirror.com/jsxp/-/jsxp-1.4.0.tgz#a1a3fd52dfffcd5ffc4b13dd1260938b01dc2f49"
-  integrity sha512-fYlmXVy/q3h40v0xDkfnm4Y8n4PZ7o38fv8NwXB6G4/fICbv8+OB9Et2X+QMzaoCxKrYwPioJ93spKtDi85VYA==
+jsxp@^1.5.1:
+  version "1.5.1"
+  resolved "https://registry.npmjs.org/jsxp/-/jsxp-1.5.1.tgz#0716702259169224e63fe40911c2c26552728015"
+  integrity sha512-0FLzHrTvRJWBI/90icU75VtWSwElmezmJBnf8vqyqig4yeNNQhos2lPyzX9tBd7Ei7c1v4KSEY6oIelfnsGhgw==
   dependencies:
     "@types/react" "^19.2.14"
     "@types/react-dom" "^19.2.3"
@@ -3809,6 +3863,8 @@ jsxp@^1.4.0:
     puppeteer-core "^24.42.0"
     react "^19.2.5"
     react-dom "^19.2.5"
+  optionalDependencies:
+    "@pixel.js/shotium" "^0.15.0"
 
 keygrip@~1.1.0:
   version "1.1.0"

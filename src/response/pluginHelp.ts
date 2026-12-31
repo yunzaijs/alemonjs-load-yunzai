@@ -1,7 +1,7 @@
 import PluginHelp from '@src/img/views/PluginHelp';
 import { getAllPlugins, getYunzaiDir } from '@src/path';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { detectYunzaiVariant, readYunzaiPackage } from '@src/yunzai/variant';
@@ -26,7 +26,7 @@ export default async (e: EventsEnum) => {
     data: { plugins }
   });
 
-  if (typeof img === 'boolean') {
+  if (!img) {
     const format = Format.create();
     const md = Format.createMarkdown();
 
