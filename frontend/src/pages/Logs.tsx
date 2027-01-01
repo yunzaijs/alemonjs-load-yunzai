@@ -49,6 +49,7 @@ function renderLogLine(line: string, index: number) {
 }
 
 export default function Logs() {
+  const [filter, setFilter] = useState('');
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [followTail, setFollowTail] = useState(true);
   const [logViewer, setLogViewer] = useState<LogViewerData>({
@@ -119,7 +120,9 @@ export default function Logs() {
   }, [logViewer.updatedAt, logViewer.content, followTail]);
 
   const deleteLog = () => {
-    if (!deleteTarget) { return; }
+    if (!deleteTarget) {
+      return;
+    }
     window.API?.postMessage({ type: 'yunzai.logs.delete', data: { file: deleteTarget } });
     setDeleteTarget(null);
   };
@@ -154,14 +157,22 @@ export default function Logs() {
                     : { background: 'rgba(255,255,255,.018)' }
                 }
               >
-                <button className='min-w-0 flex-1 text-left' onClick={() => setLogViewer(prev => ({ ...prev, activeFile: file.name }))}>
+                <button
+                  className='min-w-0 flex-1 text-left'
+                  onClick={() => setLogViewer(prev => ({ ...prev, activeFile: file.name, content: file.name === prev.activeFile ? prev.content : '' }))}
+                >
                   <div className='font-medium truncate'>{file.name}</div>
                   <div className='flex items-center justify-between gap-2 opacity-45 text-[10px] mt-1.5'>
                     <span>{Math.max(1, Math.round(file.size / 1024))} KB</span>
                     <span>{formatTime(file.updatedAt)}</span>
                   </div>
                 </button>
-                <button type='button' aria-label={`删除日志 ${file.name}`} className='shrink-0 rounded-lg px-2 py-1 text-[11px] text-red-400 hover:bg-red-500/10' onClick={() => setDeleteTarget(file.name)}>
+                <button
+                  type='button'
+                  aria-label={`删除日志 ${file.name}`}
+                  className='shrink-0 rounded-lg px-2 py-1 text-[11px] text-red-400 hover:bg-red-500/10'
+                  onClick={() => setDeleteTarget(file.name)}
+                >
                   删除
                 </button>
               </div>
@@ -169,7 +180,7 @@ export default function Logs() {
           </div>
         </div>
 
-          <div className='flex-1 min-w-0 min-h-0 flex flex-col'>
+        <div className='flex-1 min-w-0 min-h-0 flex flex-col'>
           <div className='px-4 py-4 border-b border-white/10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3'>
             <div className='min-w-0'>
               <div className='text-[15px] font-semibold tracking-tight truncate'>日志查看</div>
@@ -193,6 +204,14 @@ export default function Logs() {
             </div>
           </div>
 
+          <input
+            type='search'
+            aria-label='筛选日志'
+            className='loader-search'
+            placeholder='筛选当前日志内容'
+            value={filter}
+            onChange={event => setFilter(event.target.value)}
+          />
           {logViewer.truncated && <div className='px-4 py-2 text-[11px] opacity-45 border-b border-white/10'>当前仅展示最新 400 行日志</div>}
 
           <div className='px-4 py-2.5 text-[11px] opacity-45 border-b border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-3'>
@@ -225,7 +244,14 @@ export default function Logs() {
                   <span className='text-[11px] text-white/35 ml-2 font-mono truncate'>{logViewer.activeFile || 'log-output'}</span>
                 </div>
                 <div className='p-3 sm:p-4 text-[11px] sm:text-[12px] leading-5 whitespace-pre-wrap break-words font-mono space-y-1 text-white/88'>
-                  {logViewer.content ? logViewer.content.split('\n').map(renderLogLine) : <div className='opacity-40'>暂无日志内容</div>}
+                  {logViewer.content ? (
+                    logViewer.content
+                      .split('\n')
+                      .filter(line => line.toLowerCase().includes(filter.trim().toLowerCase()))
+                      .map(renderLogLine)
+                  ) : (
+                    <div className='opacity-40'>暂无日志内容</div>
+                  )}
                 </div>
               </div>
             </div>

@@ -205,6 +205,9 @@ export async function deletePluginArchiveEntry(id: string): Promise<PluginArchiv
 
 export function createWebAPI(): API {
   const listeners = new Set<MessageHandler>();
+  let logRevision = 0;
+  let pendingLog: string | undefined;
+  let deletingLogs = 0;
   let statusSubscriberCount = 0;
   let statusTimer: ReturnType<typeof window.setTimeout> | null = null;
   let statusBusy = false;
@@ -366,15 +369,33 @@ export function createWebAPI(): API {
                 params.set('lines', String(payload.lines));
               }
               const query = params.toString();
-              const json = await callApi(`/yunzai/logs${query ? `?${query}` : ''}`, 'GET');
 
-              emit({ type: 'yunzai.logs', data: json.data });
+              if (pendingLog === query || deletingLogs) { return; }
+              const revision = ++logRevision;
+
+              pendingLog = query;
+              try {
+                const json = await callApi(`/yunzai/logs${query ? `?${query}` : ''}`, 'GET');
+
+                if (revision === logRevision) { emit({ type: 'yunzai.logs', data: json.data }); }
+              } catch (error) {
+                if (revision === logRevision) { throw error; }
+              } finally {
+                if (revision === logRevision) { pendingLog = undefined; }
+              }
               break;
             }
             case 'yunzai.logs.delete': {
-              const json = await callApi('/yunzai/logs/delete', 'POST', data.data ?? {});
+              logRevision++;
+              pendingLog = undefined;
+              deletingLogs++;
+              try {
+                const json = await callApi('/yunzai/logs/delete', 'POST', data.data ?? {});
 
-              emit({ type: 'yunzai.logs.deleted', data: json.data });
+                emit({ type: 'yunzai.logs.deleted', data: json.data });
+              } finally {
+                deletingLogs--;
+              }
               break;
             }
             case 'yunzai.action': {

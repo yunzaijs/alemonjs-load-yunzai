@@ -35,6 +35,7 @@ const REPO_PAGE_KEYS = new Set(['gitrepo', ...REPO_SECTIONS.map(s => s.key)]);
 function NavItem({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
+      aria-current={active ? 'page' : undefined}
       onClick={onClick}
       className={`w-full text-left px-3 py-1.5 rounded-lg text-[13px] transition-colors duration-150 ${active ? 'font-semibold opacity-100 nav-active' : 'opacity-50 hover:opacity-75'}`}
       style={active ? { background: 'var(--wc-active)' } : undefined}
@@ -47,6 +48,7 @@ function NavItem({ active, onClick, children }: { active: boolean; onClick: () =
 function Pill({ active, onClick, children, small }: { active: boolean; onClick: () => void; children: React.ReactNode; small?: boolean }) {
   return (
     <button
+      aria-current={active ? 'page' : undefined}
       onClick={onClick}
       className={`shrink-0 rounded-full font-medium transition-colors whitespace-nowrap ${small ? 'px-2.5 py-1 text-[11px]' : 'px-2 py-1.5 text-xs'} ${active ? 'text-[var(--wc-accent)] font-semibold' : 'text-[var(--wc-dim)] hover:text-[var(--wc-ink)]'}`}
       style={active ? { background: 'var(--wc-active)' } : undefined}
@@ -88,8 +90,50 @@ export default function AppLayout() {
             : 'manage');
   const isConfig = CONFIG_KEYS.has(activeKey);
   const isRepo = REPO_PAGE_KEYS.has(activeKey);
+  const pageTitle =
+    [...CONFIG_SECTIONS, ...REPO_SECTIONS].find(item => item.key === activeKey)?.label ??
+    ({ manage: '运行管理', logs: '运行日志', plugin: '插件管理', gitrepo: '仓库管理', data: '数据管理', dependency: '自定义包' } as Record<string, string>)[
+      activeKey
+    ];
   const isLogs = activeKey === 'logs';
+  const [filter, setFilter] = useState('');
+  const matches = ({ label }: { label: string }) => label.toLowerCase().includes(filter.trim().toLowerCase());
+  const primary = [
+    {
+      label: '⚡ 管理',
+      activeKey: 'manage',
+      path: '/manage'
+    },
+    {
+      label: '📜 日志',
+      activeKey: 'logs',
+      path: '/logs'
+    },
+    {
+      label: '🔌 插件',
+      activeKey: 'plugin',
+      path: '/plugin'
+    },
+    {
+      label: '📦 仓库',
+      activeKey: 'gitrepo',
+      path: '/repo/gitrepo'
+    },
+    {
+      label: '💾 数据',
+      activeKey: 'data',
+      path: '/data'
+    },
+    {
+      label: '🧩 自定义包',
+      activeKey: 'dependency',
+      path: '/dependency'
+    }
+  ].filter(matches);
+  const sources = REPO_SECTIONS.filter(matches);
+  const settings = CONFIG_SECTIONS.filter(matches);
   const go = (path: string) => {
+    setFilter('');
     void navigate(path);
   };
 
@@ -105,7 +149,7 @@ export default function AppLayout() {
   return (
     <SecondaryDiv className={`loader-shell ${isLogs ? 'h-screen overflow-hidden' : 'min-h-screen'} lg:h-screen lg:flex lg:overflow-hidden`}>
       {/* ── PC 侧边栏 ── */}
-      <SidebarDiv className='loader-nav hidden lg:flex lg:flex-col w-44 shrink-0 px-2 py-3 overflow-y-auto'>
+      <SidebarDiv className='loader-nav hidden lg:flex lg:flex-col w-56 shrink-0 px-2 py-3 overflow-y-auto'>
         <div className='flex items-center gap-2 px-3 py-2 mb-3'>
           <button
             type='button'
@@ -124,38 +168,19 @@ export default function AppLayout() {
           </div>
         </div>
 
-        {[
-          {
-            label: '⚡ 管理',
-            activeKey: 'manage',
-            path: '/manage'
-          },
-          {
-            label: '📜 日志',
-            activeKey: 'logs',
-            path: '/logs'
-          },
-          {
-            label: '🔌 插件',
-            activeKey: 'plugin',
-            path: '/plugin'
-          },
-          {
-            label: '📦 仓库',
-            activeKey: 'gitrepo',
-            path: '/repo/gitrepo'
-          },
-          {
-            label: '💾 数据',
-            activeKey: 'data',
-            path: '/data'
-          },
-          {
-            label: '🧩 自定义包',
-            activeKey: 'dependency',
-            path: '/dependency'
-          }
-        ].map(item => {
+        <input
+          className='loader-search'
+          type='search'
+          placeholder='查找功能'
+          aria-label='查找功能'
+          value={filter}
+          onChange={event => setFilter(event.target.value)}
+          onKeyDown={event => {
+            if (event.key === 'Escape') { setFilter(''); }
+          }}
+        />
+        {!primary.length && !sources.length && !settings.length && <p role='status'>没有匹配的功能</p>}
+        {primary.map(item => {
           return (
             <NavItem key={item.activeKey} active={activeKey === item.activeKey} onClick={() => go(item.path)}>
               {item.label}
@@ -163,15 +188,15 @@ export default function AppLayout() {
           );
         })}
 
-        <div className='text-[10px] uppercase tracking-wider opacity-45 font-medium px-3 pt-4 pb-1'>设置 · 来源</div>
-        {REPO_SECTIONS.map(s => (
+        {!!sources.length && <div className='text-[10px] uppercase tracking-wider opacity-45 font-medium px-3 pt-4 pb-1'>设置 · 来源</div>}
+        {sources.map(s => (
           <NavItem key={s.key} active={activeKey === s.key} onClick={() => go(`/repo/${s.key}`)}>
             {s.label}
           </NavItem>
         ))}
 
-        <div className='text-[10px] uppercase tracking-wider opacity-45 font-medium px-3 pt-4 pb-1'>设置 · 机器人</div>
-        {CONFIG_SECTIONS.map(s => (
+        {!!settings.length && <div className='text-[10px] uppercase tracking-wider opacity-45 font-medium px-3 pt-4 pb-1'>设置 · 机器人</div>}
+        {settings.map(s => (
           <NavItem key={s.key} active={activeKey === s.key} onClick={() => go(`/config/${s.key}`)}>
             {s.label}
           </NavItem>
@@ -180,6 +205,11 @@ export default function AppLayout() {
 
       {/* ── 主内容区 ── */}
       <div className={`flex-1 flex flex-col min-w-0 ${isLogs ? 'overflow-hidden' : 'lg:overflow-y-auto'}`}>
+        <header className='loader-strip'>
+          <strong>LoadYunzai</strong>
+          <span>插件与仓库管理</span>
+          <span>{pageTitle}</span>
+        </header>
         {/* ── 移动端导航 ── */}
         <div className='lg:hidden'>
           <HeaderDiv className='px-3 py-2.5 flex items-center gap-2.5'>
